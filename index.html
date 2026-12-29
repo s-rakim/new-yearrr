@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Year wishes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A folded note. Don’t open it till the new year.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A note for you">
+<meta property="og:description" content="Don’t open it till midnight on the 31st.">
+<meta property="og:url" content="https://s-rakim.github.io/new-yearrr/">
+<meta property="og:image" content="https://s-rakim.github.io/new-yearrr/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500&family=Nothing+You+Could+Do&display=swap">
+<style>
+:root{
+  --desk:#f0b52e; --paper:#fcfcf8; --rule:#bdd2e8; --margin:#e79a9a;
+  --biro:#1f3a9c; --red:#c9281f; --print:#5b7ba3;
+  --hand:"Nothing You Could Do","Bradley Hand","Segoe Print",cursive; --type:"Libre Franklin",Arial,sans-serif;
+  --l:36px; --m:104px; --fs:25px;
+}
+@media(max-width:700px){:root{--l:33px;--m:54px;--fs:21.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--desk);color:var(--biro);font:var(--fs)/var(--l) var(--hand);overflow-x:clip}
+h1,h2,p,ol{margin:0;padding:0;font-weight:400;font-size:inherit;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:3px}
+svg{overflow:visible}
+.pen{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.red{color:var(--red)}
+
+/* folded up, on the desk */
+.desk{display:none;position:relative;min-height:100svh;place-items:center;overflow:hidden;padding:24px 16px}
+.locked .desk{display:grid}
+.fold{position:relative;width:min(100%,520px);padding:46px 34px 34px 40px;transform:rotate(-2.6deg);cursor:default}
+.fold::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2a3a6614,#0000 16px) 0 100%/100% 34% no-repeat,repeating-linear-gradient(#0000 0 35px,#e3ebf3 35px 36px),var(--paper);box-shadow:0 1px 3px #6b430040}
+.fold::after{content:"";position:absolute;inset:4px -5px -7px 5px;z-index:-2;background:#e9ebe4;transform:rotate(.8deg);box-shadow:0 2px 2px #6b430026,0 14px 22px -6px #6b430059}
+.fold>*{position:relative}
+.fold h2{font-size:clamp(44px,13vw,70px);line-height:1.25;display:inline-block}
+.fold .sw{display:block;height:12px;margin:-4px 0 16px}
+.fold p{line-height:34px}
+#left{margin-top:16px;text-wrap:balance}#by1{text-align:right;margin-top:18px}
+#cheek{position:absolute;right:26px;top:26px;transform:rotate(7deg);font-size:27px}
+.tape{position:absolute!important;top:-15px;left:42%;width:104px;height:32px;transform:rotate(3deg);background:#f7ecc9d9;box-shadow:0 1px 2px #6b430033;clip-path:polygon(0 0,3% 18%,0 34%,3% 52%,0 70%,3% 86%,0 100%,100% 100%,97% 84%,100% 66%,97% 48%,100% 30%,97% 14%,100% 0)}
+#ten{display:none;flex-wrap:wrap;gap:4px 15px;font-size:36px;line-height:46px;margin-top:12px}
+.last #ten{display:flex}.last #left{display:none}
+#ten i{font-style:normal;position:relative}
+#ten .gone::after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:3px;border-radius:3px;background:var(--red);transform:rotate(-16deg)}
+.biro{position:absolute;left:50%;top:50%;width:470px;transform:translate(130px,150px) rotate(-24deg)}
+.fold.open{animation:lift .5s steps(6) forwards}
+@keyframes lift{40%{transform:rotate(0) scale(1.02,.96)}100%{transform:rotate(0) scale(1.1,1.9);opacity:0}}
+
+/* the sheet */
+.sheet{position:relative;width:min(100% - 16px,800px);margin:clamp(8px,3vw,34px) auto;padding:calc(var(--l)*2) 26px calc(var(--l)*2) calc(var(--m) + 14px);
+  background:linear-gradient(90deg,#0000 var(--m),var(--margin) var(--m) calc(var(--m) + 1.5px),#0000 calc(var(--m) + 1.5px)),
+    repeating-linear-gradient(#0000 0 calc(var(--l) - 1.2px),var(--rule) calc(var(--l) - 1.2px) var(--l)) 0 calc(var(--l)*2 - 5px)/100% calc(100% - var(--l)*2) no-repeat,var(--paper);
+  box-shadow:0 2px 3px #6b430033,0 18px 30px -10px #6b430066}
+.sheet>*{position:relative}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#2a3a6600,#2a3a6614) 0 270px/100% 26px no-repeat,linear-gradient(#2a3a6612,#2a3a6600) 0 556px/100% 30px no-repeat}
+.locked .sheet,.hold .sheet{display:none}
+.fresh{animation:unfold .55s steps(7)}
+@keyframes unfold{from{clip-path:inset(32% 0 34%);transform:scaleY(.8)}to{clip-path:inset(0);transform:none}}
+.date{position:absolute!important;top:14px;right:24px;font:500 13px/40px var(--type);color:var(--print);display:flex;gap:8px}
+.date b{font:400 22px/34px var(--hand);color:var(--biro);border-bottom:1px solid var(--rule);padding:0 8px;min-width:112px;height:34px}
+.hole{position:absolute!important;left:22px;width:21px;height:21px;border-radius:50%;background:#d99f1f;box-shadow:inset 0 2px 2px #6b430080}
+@media(max-width:700px){.biro{transform:translate(-40px,235px) rotate(-14deg)}.hole{left:10px;width:15px;height:15px}.sheet{padding-right:16px}.date{right:16px}}
+
+/* the question */
+.gate{display:none}
+.asking .gate{display:block;position:absolute;inset:0;padding:calc(var(--l)*3) 20px 0 calc(var(--m) + 14px);overflow:hidden}
+.asking .card{display:none}
+.asking .sheet{height:calc(100svh - clamp(8px,3vw,34px)*2);min-height:480px}
+.gate h2,h1{text-wrap:balance}
+.gate h2{font-size:clamp(33px,8.4vw,58px);line-height:calc(var(--l)*2);max-width:11.5em}
+.ans{display:flex;gap:clamp(26px,7vw,64px);padding-top:var(--l)}
+.ans button{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 8px;font-size:clamp(32px,8vw,42px);line-height:48px;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.ans .bx{width:.84em;height:.84em;flex:none}
+.ans .pen{stroke-width:var(--w,2.4)}
+#yes{transform-origin:0 0;transition:transform .34s steps(5)}
+#no{z-index:2;transition:transform .2s steps(4)}
+#yes .loops{position:absolute;inset:-6px -12px;width:calc(100% + 24px);height:calc(100% + 12px);pointer-events:none}
+.ghost{position:absolute;font-size:clamp(32px,8vw,42px);line-height:48px;pointer-events:none;opacity:.8}
+.ghost svg{position:absolute;inset:0;width:100%;height:100%}
+.full .gate{cursor:pointer}.full #no{visibility:hidden}
+
+/* the note itself */
+.year{height:calc(var(--l)*5);margin-left:-6px}
+h1{font-size:clamp(33px,8.6vw,54px);line-height:calc(var(--l)*2);max-width:12em}
+#msg{white-space:pre-line;max-width:23.5em}
+#from{padding-left:4em;padding-top:var(--l)}
+.tap{display:flex;flex-wrap:wrap;gap:0 34px;padding-top:var(--l)}
+.link{min-height:var(--l);text-decoration:underline;text-decoration-thickness:1.6px;text-underline-offset:6px;position:relative;text-align:left}
+.link::after{content:"";position:absolute;inset:-6px -8px}
+@media(hover:hover) and (pointer:fine){.link:hover{color:var(--red)}}
+.town{height:calc(var(--l)*9);margin:var(--l) -10px 0 calc(var(--m)*-1 + 4px)}
+.town .pen{vector-effect:none}.town svg{display:block;width:100%;height:100%}
+.list h2{font-size:1.28em;line-height:var(--l);padding-top:calc(var(--l)*2);text-decoration:underline 1.8px;text-underline-offset:7px}
+.list ol{list-style:none;padding-top:var(--l)}
+.list li{position:relative}.list li:has(svg){padding-right:74px}
+.list b{position:absolute;right:calc(100% + 24px);white-space:nowrap;font-weight:400;color:var(--red)}
+.list svg{position:absolute;right:2px;top:-2px;width:58px;height:58px}
+del{text-decoration:line-through 2px var(--red)}u{text-decoration:underline 1.8px;text-underline-offset:5px}
+.ps{padding-top:calc(var(--l)*2)}
+@media(max-width:700px){.list b{right:calc(100% + 20px);font-size:18px}.list li:has(svg){padding-right:56px}.list svg{width:48px;height:48px}}
+.draw svg{animation:along 1.9s steps(22) both}@keyframes along{from{clip-path:inset(-60px 100% -10px -10px)}to{clip-path:inset(-60px -20px -10px -10px)}}
+
+/* the slip you write on */
+dialog{width:min(100% - 20px,392px);max-height:calc(100dvh - 20px);overflow:auto;margin:auto auto 10px;padding:22px 24px 18px;border:0;background:var(--paper);color:var(--biro);box-shadow:0 2px 3px #3a240040,0 24px 50px #3a240073}
+dialog::backdrop{background:#3a24002b}
+dialog[open]{animation:slip .3s steps(5)}@keyframes slip{from{transform:translateY(60px) rotate(2deg);opacity:0}}
+dialog form{display:grid;gap:15px}
+label{display:block;font:500 14px/1.4 var(--type);color:#3f5c82}
+input,textarea{display:block;width:100%;border:0;border-bottom:1.5px solid #8ba5c4;border-radius:0;background:none;color:var(--biro);font:23px/34px var(--hand);padding:2px 0}
+textarea{resize:none;height:172px;border:0;padding:0;background:repeating-linear-gradient(#0000 0 32.5px,#a9c0da 32.5px 34px) local}
+input:focus-visible{outline:none;border-bottom-color:var(--red);box-shadow:0 2px 0 var(--red)}textarea:focus-visible{outline-width:2px}
+::placeholder{color:#6d82ad;opacity:1}
+.acts{display:flex;align-items:center;gap:24px}
+.solid{min-height:46px;padding:4px 18px;background:var(--biro);color:#fff;font-size:22px}
+.solid:active{transform:translateY(1px)}
+#note{font:500 15px/1.45 var(--type);min-height:1.45em}
+@media(min-width:1180px){dialog{margin:auto 26px auto auto}.editing .sheet{margin-left:24px}dialog::backdrop{background:none}}
+@media(prefers-reduced-motion:reduce){.fold.open,.fresh,dialog[open],.draw svg{animation:none}#yes,#no{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="desk" aria-label="A folded note">
+  <svg class="biro" viewBox="0 0 470 22" aria-hidden="true">
+    <path fill="#6b4300" opacity=".28" d="M20 20h424l12 4-12 5H20z"/>
+    <path fill="#1f3a9c" d="M4 6h16v10H4z"/><path fill="#e9eff6" d="M20 4h330v14H20z"/><path fill="#c3d2e4" d="M20 13h330v5H20z"/><path fill="#fff" d="M20 6h330v2H20z"/><path fill="#1f3a9c" d="M96 9.500h254v3.500H96z"/>
+    <path fill="#e9eff6" d="M350 4l44 4v6l-44 4z"/><path fill="#c3d2e4" d="M350 13l44-1v2l-44 4z"/><path fill="#c79a3a" d="M394 8l26 1.500 8 1.500-8 1.500-26 1.500z"/>
+  </svg>
+  <div class="fold" id="fold">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 id="sealed">For you</h2>
+    <svg class="sw" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="pen" id="swash"/></svg>
+    <p id="when"></p>
+    <p id="left" role="timer" aria-live="off"></p>
+    <div id="ten" aria-hidden="true"></div>
+    <p id="by1"></p>
+    <p class="red" id="cheek" role="status"></p>
+  </div>
+</section>
+
+<article class="sheet" id="sheet">
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <span class="hole" style="top:120px"></span><span class="hole" style="top:620px"></span>
+  <div class="date" aria-hidden="true">Date <b id="date"></b></div>
+
+  <div class="gate" id="gate">
+    <h2 id="ask"></h2>
+    <div class="ans">
+      <button type="button" id="yes"><svg class="bx" viewBox="0 0 36 36" aria-hidden="true"><path class="pen box"/><path class="pen red" id="tick"/></svg>yes<svg class="loops" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+      <button type="button" id="no"><svg class="bx" viewBox="0 0 36 36" aria-hidden="true"><path class="pen box"/></svg>no</button>
+    </div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="year" id="year" role="img"></div>
+    <h1 id="hello">Happy New Year!</h1>
+    <p id="msg"></p>
+    <p id="from" hidden></p>
+    <p class="red" id="clock" role="timer" aria-live="off"></p>
+    <div class="tap"><button class="link" type="button" id="light">draw a firework</button><button class="link" type="button" id="sound" aria-pressed="false">sound is off</button></div>
+    <div class="town" id="town" aria-hidden="true"></div>
+    <div class="list">
+      <h2>Twelve things I hope you get in <span class="y">the new year</span></h2>
+      <ol id="wishes"></ol>
+      <p class="ps">P.S. You can send one of these too. <button class="link" type="button" data-edit>Write one</button></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<dialog id="editor" aria-label="Write your note">
+  <form id="form">
+    <label for="q">Ask them something first (or leave it blank)<input id="q" maxlength="90" autocomplete="off" placeholder="Will you be there?"></label>
+    <label for="to">Who it’s for<input id="to" maxlength="40" autocomplete="off" placeholder="Ama"></label>
+    <label for="text">What you want to say<textarea id="text" maxlength="280"></textarea></label>
+    <label for="by">Who it’s from<input id="by" maxlength="40" autocomplete="off" placeholder="Your name"></label>
+    <div class="acts"><button class="solid" type="button" id="copy">Copy the link</button><button class="link" type="button" id="done">Done</button></div>
+    <p id="note" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+{
+/* ---------- Change the words here ---------- */
+const CARD = {
+  ask: 'Ready for the new year?',   // the opening question; '' skips it
+  to: '',
+  from: '',
+  msg: 'Thank you for being part of this one. I hope the next twelve months are kind to you, and that we get to spend some of them together.',
+};
+/* ~crossed out~  and  _underlined_  */
+const WISHES = [
+  ['Jan', 'A slow first week, and nobody asking about your ~diet~ resolutions.'],
+  ['Feb', 'One dinner that runs _very_ late because the company is good.', 'glasses'],
+  ['Mar', 'The news you’d stopped waiting for.'],
+  ['Apr', 'Rain, but only on days you had no plans.', 'umbrella'],
+  ['May', 'A long weekend with your phone in a drawer.'],
+  ['Jun', 'Halfway through, and further along than you think.'],
+  ['Jul', 'Cold drinks, late light, nowhere to be.', 'sun'],
+  ['Aug', 'Somewhere you’ve never been. An hour away counts.'],
+  ['Sep', 'Money left over at the end of the ~money~ month.'],
+  ['Oct', 'An old friend back in touch after too long.', 'phone'],
+  ['Nov', 'Good health, for you and for everyone you worry about.'],
+  ['Dec', 'A home that’s loud, warm and full again.', 'house'],
+];
+const NOT_YET = ['not yet!', 'still no', 'nice try', 'go and eat something', 'it’s only paper'];
+const PENS = ['#c9281f', '#1f3a9c', '#e8751a', '#1d8a4e', '#d9408a'];
+/* ------------------------------------------- */
+
+const $ = id => document.getElementById(id), root = document.documentElement; root.classList.add('hold');
+const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const locked = () => root.classList.contains('locked'), asking = () => root.classList.contains('asking');
+
+/* ---------- time ----------
+   Comes from the web server where possible, so changing a phone's clock doesn't open the note early. */
+let skew = 0, YEAR = 0, midnight = 0, rang = false, maker = location.hash === '#make';
+const now = () => Date.now() + skew;
+const sync = async () => {
+  if (location.protocol === 'file:') return;
+  try {
+    const t = Date.now(), r = await fetch(location.pathname + '?t=' + t, { method: 'HEAD', cache: 'no-store' }), d = Date.parse(r.headers.get('date'));
+    if (d && Math.abs(d - Date.now()) > 90000) skew = d - Date.now();
+  } catch { /* offline: use the device clock */ }
+};
+/* A link carries its own year. Otherwise it is this year until June, then next year. */
+function setYear(y) {
+  const n = new Date(now()); YEAR = y || n.getFullYear() + (n.getMonth() < 6 ? 0 : 1);
+  midnight = +new Date(YEAR, 0, 1); rang = now() >= midnight;
+  $('year').setAttribute('aria-label', `${YEAR - 1}, crossed out. ${YEAR}.`);
+  document.querySelectorAll('.y').forEach(e => e.textContent = YEAR);
+}
+
+/* ---------- words and links ---------- */
+let card = { ...CARD };
+const show = () => {
+  const to = card.to.trim(), by = card.from.trim();
+  $('hello').textContent = 'Happy New Year' + (to ? ', ' + to : '') + '!';
+  $('ask').textContent = card.ask.trim();
+  $('msg').textContent = card.msg.trim() || CARD.msg;
+  $('from').textContent = by; $('from').hidden = !by;
+};
+/* The note travels in the link after #w- using only letters, digits and hyphens. */
+const pack = () => 'w-' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([card.to, card.msg === CARD.msg ? '' : card.msg, card.from, card.ask === CARD.ask ? null : card.ask, YEAR]))))
+  .replace(/\+/g, '-p').replace(/\//g, '-s').replace(/=+$/, '');
+const unpack = () => {
+  if (!location.hash.startsWith('#w-')) return;
+  try {
+    const raw = atob(location.hash.slice(3).replace(/-p/g, '+').replace(/-s/g, '/'));
+    const [to, msg, from, ask, year] = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, c => c.charCodeAt(0))));
+    card = { to: String(to || '').slice(0, 40), msg: String(msg || CARD.msg).slice(0, 280), from: String(from || '').slice(0, 40), ask: String(ask ?? CARD.ask).slice(0, 90), year: year > 2020 && year < 2100 ? Math.floor(year) : 0 };
+  } catch { /* a damaged link just shows the plain note */ }
+};
+addEventListener('hashchange', () => { if (location.hash === '#' + pack()) return; maker = location.hash === '#make'; unpack(); enter(); });
+
+/* ---------- the pen: every line on the page is drawn by hand, a bit wrong each time ---------- */
+const NS = 'http://www.w3.org/2000/svg', probe = document.createElementNS(NS, 'path');
+const trace = (d, gap = 4) => d.split(/(?=M)/).filter(s => s.trim()).map(s => {
+  probe.setAttribute('d', s); const L = probe.getTotalLength(), n = Math.max(2, Math.ceil(L / gap));
+  return Array.from({ length: n + 1 }, (_, i) => { const p = probe.getPointAtLength(L * i / n); return [p.x, p.y]; });
+});
+const wob = (pts, amp = 1) => {
+  const [a, b, c, e] = [0, 0, 0, 0].map(() => rnd(0, 6.3)); let L = 0;
+  return pts.map((p, i) => {
+    if (i) L += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]);
+    return [p[0] + amp * (Math.sin(L / 17 + a) + .6 * Math.sin(L / 7.3 + b)), p[1] + amp * (Math.sin(L / 19 + c) + .6 * Math.sin(L / 6.1 + e))];
+  });
+};
+const toD = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+const penD = (d, amp) => trace(d).map(s => toD(wob(s, amp))).join('');
+const line = (d, amp, cls = '', more = '') => `<path class="pen ${cls}" ${more} d="${penD(d, amp)}"/>`;
+
+document.querySelectorAll('.box').forEach(p => p.setAttribute('d', penD('M1 4L34 2M32 0L34 35M36 33L2 34M4 36L2 1', .7)));
+$('swash').setAttribute('d', penD('M2 7Q90 1 200 5T296 3M40 11Q120 6 250 9', .8));
+
+/* ---------- ink on the sheet ---------- */
+const sheet = $('sheet'), gate = $('gate'), yes = $('yes'), no = $('no'), cv = $('ink'), cx = cv.getContext('2d');
+let W = 0, H = 0, townY = 0, strokes = [], timer = 0, carded = false;
+const box = e => { let x = 0, y = 0; for (let n = e; n && n !== sheet; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y, w: e.offsetWidth, h: e.offsetHeight }; };
+function seg(s, to) {
+  cx.strokeStyle = s.c; cx.lineCap = 'round';
+  for (; s.i < to; s.i++) { const a = s.p[s.i], b = s.p[s.i + 1]; cx.lineWidth = s.w * (.86 + .26 * Math.sin(s.i * .37 + s.f)); cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke(); }
+}
+/* Drawn twelve times a second, like someone moving a pen, not a screen refreshing. */
+function scribble() {
+  timer = 0; const t = performance.now(); let busy = false;
+  for (const s of strokes) {
+    const n = s.p.length - 1; if (s.i >= n) continue;
+    const k = still.matches ? 1 : (t - s.t) / s.d; if (k < 1) busy = true;
+    if (k > 0) { if (!s.i && s.noise) scratch(s.d / 1000); seg(s, Math.min(n, Math.ceil(n * k))); }
+  }
+  if (busy) timer = setTimeout(scribble, 80);
+}
+const go = () => { if (!timer) timer = setTimeout(scribble, still.matches ? 0 : 30); };
+function add(pts, c, w, wait, dur, tag, noise) { strokes.push({ p: pts, c, w, t: performance.now() + wait, d: Math.max(dur, 1), i: 0, f: rnd(0, 6), tag, noise }); }
+function fit() {
+  const w = sheet.clientWidth, h = sheet.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!w || (w === W && h === H)) return;
+  const wider = W && w !== W; W = w; H = h; cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  if (!carded) return;
+  if (wider) { strokes = []; drawTown(); number(true); if (!$('town').style.visibility) works(true); go(); return; }
+  const y = box($('town')).y, dy = y - townY; townY = y;
+  for (const s of strokes) { if (dy && s.tag === 'sky') s.p = s.p.map(p => [p[0], p[1] + dy]); const n = s.i; s.i = 0; seg(s, n); }
+}
+
+const DIGIT = [
+  'M52 8C20 6 8 50 12 84C16 124 40 136 56 132C84 126 94 84 88 48C84 20 70 8 46 12', 'M30 34L56 8L54 132',
+  'M14 40C16 14 44 2 64 12C88 26 78 56 60 76C44 94 24 112 12 130L92 125', 'M16 18C44 0 80 10 76 38C74 56 54 64 40 64C66 62 90 74 86 100C82 130 38 142 12 120',
+  'M62 8L10 92L92 88M70 56L66 136', 'M82 10L28 12L22 62C46 48 88 54 86 92C84 130 34 142 12 118',
+  'M72 8C40 22 14 62 14 94C14 126 38 138 60 130C86 120 86 78 58 74C36 72 18 88 16 102', 'M10 18L88 12C70 48 52 90 44 134M28 76L74 70',
+  'M70 26C54 2 18 8 22 36C26 60 84 66 84 100C82 136 18 140 16 102C16 74 74 60 76 32C76 26 74 24 70 20', 'M80 40C70 8 20 8 18 42C18 74 66 78 80 42C82 72 72 110 52 136'];
+/* Last year, crossed out in red. This year, gone over until it's bold. */
+function number(done) {
+  const b = box($('year')), stack = b.w < 420, small = b.h * (stack ? .27 : .4), at = done ? -1e6 : 0;
+  const put = (text, x, y, h, passes, spread, w, wait, each, amp) => [...text].forEach((ch, i) => {
+    const k = h / 140;
+    for (let n = 0; n < passes; n++) for (const s of trace(DIGIT[ch])) {
+      const ox = n ? rnd(-spread, spread) : 0, oy = n ? rnd(-spread, spread) * .6 : 0;
+      add(wob(s.map(p => [x + (p[0] + i * 104) * k + ox, y + p[1] * k + oy + Math.sin(i * 2.1) * h * .02]), amp), '#1f3a9c', w, at + wait + i * each + n * each / passes, each / passes * .95, 'year', !n);
+    }
+  });
+  const sx = b.x + 4, sy = b.y + b.h * (stack ? .04 : .34), sw = small * 2.97, big = Math.min(b.h * (stack ? .56 : .84), (b.w - (stack ? 8 : sw + 44)) / 3);
+  put(String(YEAR - 1), sx, sy, small, 2, 1.4, 2.4, 100, 170, .9);
+  [[.2, .72], [.62, .34], [.42, .58]].forEach(([p, q], i) => add(wob(trace(`M${sx - 8} ${sy + small * p}L${sx + sw + 8} ${sy + small * q}`)[0], 1.8), '#c9281f', 3.2, at + 1050 + i * 170, 140, 'year', true));
+  put(String(YEAR), stack ? sx : sx + sw + 34, b.y + b.h * (stack ? .4 : .06), big, 9, big * .052, 2.5, 1750, 420, 1.5);
+}
+
+/* Fireworks, felt-tip */
+function firework(x, y, R, wait = 0, tag = 'sky') {
+  const c = pick(PENS), c2 = pick(PENS.filter(p => p !== c)), kind = pick(['rays', 'dashes', 'droop', 'star']), ray = (a, r0, r1, col, w, t, bend = 0) => {
+    const pts = Array.from({ length: 9 }, (_, i) => { const r = r0 + (r1 - r0) * i / 8; return [x + Math.cos(a) * r, y + Math.sin(a) * r + bend * (i / 8) ** 2]; });
+    add(wob(pts, .7), col, w, wait + t, 150, tag);
+  };
+  add(wob(trace(`M${x + rnd(-26, 26)} ${y + R * 2.1}Q${x + rnd(-12, 12)} ${y + R * 1.3} ${x} ${y + R * .3}`, 5)[0], 1.3), c, 1.9, wait, 260, tag, true);
+  const n = Math.round(rnd(11, 16)), a0 = rnd(0, 6.3), A = i => a0 + i / n * 6.283 + rnd(-.09, .09);
+  if (kind === 'star') { const pts = []; for (let i = 0; i <= n * 2; i++) { const r = i % 2 ? R * rnd(.28, .4) : R * rnd(.8, 1.08), a = a0 + i / (n * 2) * 6.283; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } add(wob(trace(toD(pts), 5)[0], .8), c, 2.2, wait + 260, 620, tag); }
+  else for (let i = 0; i < n; i++) {
+    const t = 270 + i * 26;
+    if (kind === 'rays') { const e = R * rnd(.72, 1.05), a = A(i); ray(a, R * .2, e, i % 3 ? c : c2, 2.3, t); const dx = x + Math.cos(a) * (e + 8), dy = y + Math.sin(a) * (e + 8); add([[dx, dy], [dx + 1.2, dy + .8], [dx, dy + 1]], c2, 4.4, wait + t + 160, 40, tag); }
+    if (kind === 'dashes') { const a = A(i); ray(a, R * .16, R * .36, c, 2.4, t); ray(a + .2, R * .48, R * .7, c2, 2.4, t + 150); ray(a, R * .82, R * 1.04, c, 2.4, t + 300); }
+    if (kind === 'droop') ray(A(i), R * .1, R * rnd(.75, 1), i % 4 ? c : c2, 2.2, t, R * .5);
+  }
+}
+const reach = () => Math.min(58, W * .1);
+function works(done, wait = 0) {
+  const t = box($('town')), n = W < 600 ? 5 : 8, at = done ? -1e6 : wait; townY = t.y;
+  for (let i = 0; i < n; i++) firework(t.x + t.w * ((i + .5) / n + rnd(-.03, .03)), t.y + t.h * (i % 2 ? rnd(.1, .2) : rnd(.27, .37)), reach() * rnd(.62, 1.05), at + ((i * 5) % n) * 420);
+}
+
+/* ---------- the street at the bottom, biro ---------- */
+function drawTown() {
+  const el = $('town'), w = el.clientWidth, h = el.clientHeight, g = h - 5, amp = .75, p0 = Math.min(w * .7, w - 122); let x = 6, d = `M2 ${g}`, bits = '', lamps = '', shade = '', tower = false;
+  while (x < w - 40) {
+    if (x < p0 + 100 && x > p0 - 62) { x = p0 + 112; continue; }
+    const spire = !tower && x > w * .3, a = spire ? 40 : x < p0 ? Math.min(rnd(44, 84), Math.max(p0 - 18 - x, 44)) : rnd(44, 84), t = spire ? h * .47 : rnd(h * .17, h * .33), y = g - t, k = rnd(0, 3) | 0; if (x + a > w - 4) break;
+    d += `L${x} ${g}L${x} ${y}`;
+    if (spire) {
+      tower = true; d += `L${x - 5} ${y}L${x + a / 2} ${y - 44}L${x + a + 5} ${y}L${x + a} ${y}`;
+      bits += line(`M${x + a / 2 + 12} ${y + 20}A12 12 0 1 1 ${x + a / 2 + 11} ${y + 17}M${x + a / 2} ${y + 20}L${x + a / 2 + .5} ${y + 11}M${x + a / 2} ${y + 20}L${x + a / 2 - 1} ${y + 13}`, .4);
+    } else if (k === 0) d += `L${x - 4} ${y + 3}L${x + a / 2} ${y - a * .42}L${x + a + 4} ${y + 3}L${x + a} ${y}`;
+    else if (k === 1) d += `L${x + a * .16} ${y}L${x + a * .16} ${y - 17}L${x + a * .34} ${y - 17}L${x + a * .34} ${y}L${x + a} ${y}`;
+    else d += `L${x + 9} ${y - 18}L${x + a - 9} ${y - 18}L${x + a} ${y}L${x} ${y}L${x + a} ${y}`;
+    d += `L${x + a} ${g}`;
+    if (!spire) for (let wy = y + 13; wy < g - 20; wy += 25) for (let wx = x + 9; wx < x + a - 17; wx += 21) {
+      if (Math.random() < .24) continue; const on = Math.random() < .42;
+      if (on) lamps += line(`M${wx} ${wy + 2}L${wx + 11} ${wy + 1}L${wx + 1} ${wy + 6}L${wx + 11} ${wy + 6}L${wx + 1} ${wy + 11}L${wx + 11} ${wy + 11}`, .5, '', 'style="stroke:#ffc62b;stroke-width:4.500"');
+      bits += line(`M${wx} ${wy}L${wx + 11} ${wy}L${wx + 11} ${wy + 13}L${wx} ${wy + 12}Z`, .5, '', 'style="stroke-width:1.500"');
+    }
+    if (spire || Math.random() < .4) for (let q = 0; q < t - 18; q += 7) shade += line(`M${x + a - 13} ${y + q + 14}L${x + a - 1} ${y + q + 3}`, .4, '', 'style="stroke-width:1.200"');
+    x += a + (Math.random() < .3 ? rnd(4, 16) : 0);
+  }
+  d += `L${w - 2} ${g}`;
+  /* two of us, a small one, and the cat, all looking up */
+  const man = (px, s, arm) => `M${px} ${g - 47 * s}m-${7 * s} 0a${7 * s} ${7 * s} 0 1 0 ${14 * s} 0a${7 * s} ${7 * s} 0 1 0 -${14 * s} -1M${px} ${g - 39 * s}L${px + 1} ${g - 17 * s}L${px - 7 * s} ${g}M${px + 1} ${g - 17 * s}L${px + 8 * s} ${g}` + arm(px, s);
+  const up = (px, s) => `M${px} ${g - 33 * s}L${px + 14 * s} ${g - 50 * s}M${px} ${g - 33 * s}L${px - 9 * s} ${g - 21 * s}`, hold = (px, s) => `M${px} ${g - 33 * s}L${px + 11 * s} ${g - 25 * s}M${px} ${g - 33 * s}L${px - 10 * s} ${g - 24 * s}`;
+  const sx = p0 + 14 * 1.15, sy = g - 50 * 1.15, cat = p0 + 78;
+  const crowd = man(p0, 1.15, up) + man(p0 + 28, .72, up) + man(p0 + 52, 1.08, hold) + `M${cat} ${g}q-3 -14 5 -17l-1 -9 5 4 4 0 4 -4 0 10q7 6 4 16zM${cat + 17} ${g - 2}q10 -2 6 -13`;
+  let spark = ''; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; spark += `M${sx + 2 + Math.cos(a) * 3} ${sy - 9 + Math.sin(a) * 3}L${sx + 2 + Math.cos(a) * (i % 2 ? 9 : 13)} ${sy - 9 + Math.sin(a) * (i % 2 ? 9 : 13)}`; }
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}">${lamps}${line(d, amp, 'ln')}${bits}${shade}${line(crowd, .45, '', 'style="stroke-width:2.400"')}${line(spark, .3, '', 'style="stroke:#e8751a"')}</svg>`;
+}
+
+/* ---------- the list ---------- */
+const DOODLE = {
+  glasses: 'M8 14L22 12Q24 30 16 32Q8 30 8 14M16 32L17 50M10 51L24 50M34 12L48 14Q48 30 40 32Q32 30 34 12M40 32L40 50M33 50L47 51M24 8L30 4M28 14L32 9',
+  umbrella: 'M6 28Q10 6 30 6T54 28Q48 22 42 28Q36 22 30 28Q24 22 18 28Q12 22 6 28M30 2L30 48Q30 56 37 55T42 48M10 40L7 48M20 42L17 51M48 36L45 45',
+  sun: 'M40 30A11 11 0 1 1 39 26M30 12L30 4M43 17L49 11M48 30L57 31M43 43L49 50M30 48L29 57M17 43L10 49M12 30L3 30M17 17L11 10',
+  phone: 'M8 24Q8 12 30 12T52 24L51 31L41 30L40 23L20 23L19 30L9 31ZM20 27L12 52L48 52L40 27M37 40A7 7 0 1 1 36 37',
+  house: 'M10 54L10 28L4 31L30 7L56 31L50 28L50 54ZM24 54L24 38L35 38L35 54M41 16L41 6L47 6L47 21M44 2Q40 -4 45 -8',
+};
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+$('wishes').innerHTML = WISHES.map(([m, t, d]) => `<li><b>${esc(m)}</b>${esc(t).replace(/~(.+?)~/g, '<del>$1</del>').replace(/_(.+?)_/g, '<u>$1</u>')}${d ? `<svg viewBox="0 0 60 60" aria-hidden="true">${line(DOODLE[d], .7)}</svg>` : ''}</li>`).join('');
+
+/* ---------- writing one ---------- */
+let asked = '';
+const edit = () => { $('q').value = card.ask; $('to').value = card.to; $('text').value = card.msg; $('by').value = card.from; asked = card.ask; $('note').textContent = ''; scrollTo({ top: 0 }); root.classList.add('editing'); $('editor').showModal(); };
+document.querySelector('[data-edit]').onclick = edit;
+$('form').oninput = () => { card = { ...card, to: $('to').value, msg: $('text').value, from: $('by').value, ask: $('q').value }; $('note').textContent = ''; show(); };
+$('form').onsubmit = e => e.preventDefault();
+$('form').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('input') && !e.isComposing) { e.preventDefault(); $('editor').close(); } };
+$('done').onclick = () => $('editor').close();
+$('editor').onclick = e => { if (e.target === $('editor')) $('editor').close(); };
+$('editor').addEventListener('close', () => { root.classList.remove('editing'); if (card.ask.trim() && card.ask !== asked) open(); });
+$('copy').onclick = async () => {
+  const link = location.href.split('#')[0] + '#' + pack(), hold = now() < midnight ? ' It stays folded until ' + YEAR + '.' : '';
+  if (self !== top) { if (location.hash !== '#' + pack()) location.replace('#' + pack()); $('note').textContent = 'Your note is now in this page’s address. Copy it from the address bar.' + hold; return; }
+  try { await navigator.clipboard.writeText(link); $('note').textContent = 'Copied. Paste it into a message.' + hold; }
+  catch { $('note').textContent = 'Couldn’t copy it for you. Here it is: ' + link; }
+};
+
+/* ---------- yes or no ---------- */
+let tries = 0, at = { x: 0, y: 0 }, busy = 0, onNo = false;
+const hit = (a, b, m) => a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y;
+const limit = () => Math.max(1.6, Math.min((gate.clientWidth - yes.offsetLeft - 14) / yes.offsetWidth, (gate.clientHeight - yes.offsetTop - 14) / yes.offsetHeight));
+const TRIES = () => W < 600 ? 7 : 9;
+function swell() {
+  const s = limit() ** (Math.min(tries, TRIES()) / TRIES()); yes.style.transform = tries ? `scale(${s})` : ''; yes.style.setProperty('--w', 2.6 / s ** .62);
+  if (tries >= TRIES() && !root.classList.contains('full')) { root.classList.add('full'); if (document.activeElement === no) yes.focus(); }
+  return { x: yes.offsetLeft, y: yes.offsetTop, w: yes.offsetWidth * s, h: yes.offsetHeight * s };
+}
+/* another ring round yes */
+function ring() {
+  const p = rnd(-5, 5), q = rnd(-6, 6), e = document.createElementNS(NS, 'path');
+  e.setAttribute('class', 'pen' + (tries % 2 ? ' red' : '')); e.setAttribute('d', penD(`M${20 + p} ${10 + q}C${70 + q} ${-12 + p} ${112 + p} ${24 + q} ${98 + q} ${62 + p}C${84 + p} ${112 + q} ${18 + q} ${110 + p} ${2 + p} ${66 + q}C${-8 + q} ${28 + p} ${30 + p} ${-4 + q} ${64 + q} ${2 + p}`, .8));
+  yes.querySelector('.loops').append(e);
+}
+/* the no that was there gets scribbled out */
+function scrap() {
+  const g = document.createElement('span'); g.className = 'ghost'; g.setAttribute('aria-hidden', 'true');
+  g.innerHTML = `no<svg viewBox="0 0 60 48" preserveAspectRatio="none">${line('M-4 30L18 12L14 38L34 12L30 40L50 12L46 38L66 16', 1.2, 'red', 'style="stroke-width:3"')}</svg>`;
+  g.style.left = at.x + 44 + 'px'; g.style.top = at.y + 4 + 'px'; gate.append(g);
+}
+function dart(px, py) {
+  const big = swell(), w = no.offsetWidth, h = no.offsetHeight, GW = gate.clientWidth, GH = Math.min(gate.clientHeight, innerHeight - 20), q = $('ask'), text = { x: q.offsetLeft, y: q.offsetTop, w: q.offsetWidth, h: q.offsetHeight }, old = { ...at };
+  const mess = [...gate.querySelectorAll('.ghost')].map(g => ({ x: g.offsetLeft, y: g.offsetTop, w: g.offsetWidth, h: g.offsetHeight }));
+  let best = null, top = -1e9;
+  for (let i = 0; i < 90; i++) {
+    const b = { x: rnd(10, GW - w - 10), y: rnd(52, GH - h - 10), w, h }, d = Math.hypot(b.x + w / 2 - px, b.y + h / 2 - py);
+    const score = Math.min(d, 320) + Math.min(Math.hypot(b.x - old.x, b.y - old.y), 200) * .4 + rnd(0, 90) - (hit(b, big, 16) ? 700 : 0) - (hit(b, text, 0) ? 500 : 0) - (d < 120 ? 1200 : 0) - (mess.some(m => hit(b, m, 2)) ? 250 : 0);
+    if (score > top) { top = score; best = b; }
+  }
+  at = best; no.style.transform = `translate(${best.x - no.offsetLeft}px,${best.y - no.offsetTop}px)`;
+  gate.querySelectorAll('.ghost').forEach(g => { if (hit({ x: g.offsetLeft, y: g.offsetTop, w: g.offsetWidth, h: g.offsetHeight }, big, 4)) g.remove(); });
+}
+function dodge(px, py) {
+  if (!asking() || root.classList.contains('full') || performance.now() < busy) return;
+  busy = performance.now() + 260; if (!tries) at = { x: no.offsetLeft, y: no.offsetTop };
+  tries++; scrap(); ring(); dart(px, py); scratch(.2);
+}
+const spot = e => { const g = gate.getBoundingClientRect(); return [e.clientX - g.left, e.clientY - g.top]; };
+gate.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  const b = no.getBoundingClientRect(), dx = Math.max(b.left - e.clientX, 0, e.clientX - b.right), dy = Math.max(b.top - e.clientY, 0, e.clientY - b.bottom);
+  if (Math.hypot(dx, dy) < (yes.contains(e.target) ? 0 : 36)) dodge(...spot(e));
+});
+/* A click aimed at No must not count as Yes just because Yes grew underneath it. */
+const stray = e => e.detail !== 0 && (onNo || performance.now() < busy + 200);
+gate.addEventListener('pointerdown', e => { onNo = no.contains(e.target); if (onNo) dodge(...spot(e)); });
+no.onclick = e => { e.stopPropagation(); if (e.detail === 0) dodge(at.x || no.offsetLeft, at.y || no.offsetTop); };
+yes.onclick = e => { e.stopPropagation(); if (!stray(e)) accept(); };
+gate.onclick = e => { e.stopPropagation(); if (root.classList.contains('full') && !stray(e)) accept(); };
+addEventListener('resize', () => { if (asking() && tries) dart(-999, -999); });
+
+const fresh = () => { sheet.classList.remove('fresh'); void sheet.offsetWidth; sheet.classList.add('fresh'); };
+function open() {
+  tries = 0; busy = 0; onNo = false; carded = false; strokes = []; yes.style.transform = no.style.transform = ''; yes.querySelector('.loops').textContent = ''; $('tick').removeAttribute('d');
+  gate.querySelectorAll('.ghost').forEach(g => g.remove()); root.classList.remove('full');
+  if (!card.ask.trim()) return begin();
+  root.classList.add('asking'); W = 0; fit(); scrollTo(0, 0);
+}
+function accept() {
+  if (!asking() || $('tick').hasAttribute('d')) return;
+  $('tick').setAttribute('d', penD('M7 18L15 29L38 -4', .6)); scratch(.15);
+  setTimeout(() => { root.classList.remove('asking', 'full'); fresh(); begin(); }, still.matches ? 0 : 480);
+}
+/* The street and its fireworks wait until you scroll to them. */
+let begun = 0, eye = null;
+function begin() {
+  const el = $('town'); carded = true; strokes = []; W = 0; drawTown(); fit(); townY = box(el).y; number(); go(); begun = performance.now();
+  el.classList.remove('draw'); eye?.disconnect(); if (still.matches) { works(); return go(); }
+  el.style.visibility = 'hidden';
+  eye = new IntersectionObserver(e => {
+    if (!e.some(x => x.isIntersecting)) return;
+    eye.disconnect(); el.style.visibility = ''; el.classList.add('draw'); works(false, Math.max(700, 3500 - performance.now() + begun)); go();
+  }, { threshold: .3 }); eye.observe(el);
+}
+
+/* ---------- drawing on it ---------- */
+$('light').onclick = () => { const t = box($('town')); firework(t.x + t.w * rnd(.08, .92), t.y + t.h * rnd(.08, .38), reach() * rnd(.7, 1.1)); go(); $('town').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); };
+sheet.addEventListener('click', e => {
+  if (asking() || e.target.closest('button') || String(getSelection())) return;
+  const o = sheet.getBoundingClientRect(); firework(e.clientX - o.left, e.clientY - o.top, reach() * rnd(.7, 1.05), 0, 'mine'); go();
+});
+
+/* ---------- the sound of a pen, made on the fly ---------- */
+let ac = null, hush = null, loud = false;
+$('sound').onclick = () => {
+  loud = !loud; $('sound').setAttribute('aria-pressed', loud); $('sound').textContent = 'sound is ' + (loud ? 'on' : 'off'); if (!loud) return;
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); hush = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = hush.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  ac.resume(); scratch(.3);
+};
+function scratch(len) {
+  if (!loud || !ac) return;
+  const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), n = Math.max(.08, Math.min(len, .6));
+  s.buffer = hush; f.type = 'bandpass'; f.Q.value = .9; f.frequency.setValueAtTime(rnd(2600, 3600), t); f.frequency.linearRampToValueAtTime(rnd(1800, 4200), t + n);
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.11, t + n * .2); g.gain.linearRampToValueAtTime(.05, t + n * .55); g.gain.linearRampToValueAtTime(.0001, t + n);
+  s.connect(f).connect(g).connect(ac.destination); s.start(t, Math.random()); s.stop(t + n);
+}
+
+/* ---------- folded until midnight ---------- */
+let pokes = 0;
+$('ten').innerHTML = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(n => `<i>${n}</i>`).join('');
+$('fold').onclick = () => { $('cheek').textContent = NOT_YET[pokes++ % NOT_YET.length]; };
+function lock() {
+  const to = card.to.trim(), by = card.from.trim(); root.classList.add('locked');
+  $('sealed').textContent = to || 'For you'; $('sealed').style.fontSize = to.length > 12 ? 'clamp(34px,9vw,46px)' : ''; $('by1').textContent = by ? 'from ' + by : '';
+  $('swash').parentNode.style.width = Math.max(90, $('sealed').offsetWidth + 34) + 'px';
+  $('when').textContent = `Don’t open this till ${YEAR}. It unfolds by itself at midnight on the 31st.`;
+}
+function unlock() {
+  $('fold').classList.add('open');
+  setTimeout(() => { root.classList.remove('locked', 'last'); $('fold').classList.remove('open'); show(); fresh(); open(); }, still.matches ? 0 : 460);
+}
+const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+function count() {
+  const n = new Date(now()), left = Math.ceil((midnight - now()) / 1000); $('date').textContent = n.getDate() + ' ' + WISHES[n.getMonth()][0] + ' ’' + String(n.getFullYear()).slice(2);
+  if (left <= 0) { $('clock').textContent = ''; if (!rang) { rang = true; if (locked()) unlock(); else if (!asking()) begin(); } return; }
+  const d = left / 86400 | 0, h = left / 3600 % 24 | 0, m = left / 60 % 60 | 0, s = left % 60;
+  const bits = (d ? [[d, 'day'], [h, 'hour'], [m, 'minute']] : [[h, 'hour'], [m, 'minute'], [s, 'second']]).filter(b => b[0]).map(b => many(...b)), end = bits.pop();
+  const text = (bits.length ? bits.join(', ') + ' and ' : '') + end + ' to go';
+  if ($('left').textContent !== text) { $('left').textContent = text; $('clock').textContent = `(folded shut for ${text.replace(' to go', '')})`; }
+  root.classList.toggle('last', locked() && left <= 10); [...$('ten').children].forEach((e, i) => e.classList.toggle('gone', left < 10 - i));
+}
+const beat = () => { count(); setTimeout(beat, 1005 - now() % 1000); };
+
+/* Decide what a visitor gets: the writing slip, the folded note, or the question. */
+function enter() {
+  setYear(card.year); root.classList.remove('hold', 'locked', 'asking', 'full', 'last');
+  if (!maker && now() < midnight) { lock(); count(); return; }
+  show(); count(); if (maker) { begin(); edit(); } else open();
+}
+const boot = async () => {
+  unpack();
+  await Promise.race([Promise.all([sync(), document.fonts.load('40px "Nothing You Could Do"', 'Happy').catch(() => 0)]), new Promise(r => setTimeout(r, 2500))]);
+  enter(); beat(); new ResizeObserver(fit).observe(sheet);
+};
+boot();
+}
+</script>
+</body>
+</html>
